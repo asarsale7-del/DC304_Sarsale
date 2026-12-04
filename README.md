@@ -18,6 +18,12 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Route behavior
+
+- **Why do we `await params` in Next.js 16?** Route parameters are asynchronous, so `await params` resolves them before we use values such as `slug`.
+- **When do `loading.tsx` and `error.tsx` show?** `loading.tsx` appears while a route segment is loading. `error.tsx` appears when an uncaught error happens in that segment or its children.
+- **Why must `error.tsx` start with `"use client"`?** It must be a Client Component so Next.js can use it as an interactive error boundary, including its retry button.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
