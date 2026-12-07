@@ -24,6 +24,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 - **When do `loading.tsx` and `error.tsx` show?** `loading.tsx` appears while a route segment is loading. `error.tsx` appears when an uncaught error happens in that segment or its children.
 - **Why must `error.tsx` start with `"use client"`?** It must be a Client Component so Next.js can use it as an interactive error boundary, including its retry button.
 
+## Favorite button
+
+**GitHub link:** [DC304_Sarsale](https://github.com/asarsale7-del/DC304_Sarsale)
+
+- **Which file has `"use client"`, and why does it need it?** `app/projects/[slug]/favorite-button.tsx` has `"use client"` because it uses React state and a click event to toggle the favorite label.
+- **Why does your project page not have `"use client"`?** The project page can stay a Server Component because its route data and description do not need browser-side state or event handlers. It imports the button as a Client Component only where interactivity is needed.
+- **What did the error say when you removed `"use client"`?** The build said: “You're importing a module that depends on `useState` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `"use client"` directive.”
+- **If you refresh the page, does the button go back to "Add to favorites"? Why?** Yes; the selected state is held only in React's in-memory `useState`, so a reload initializes it to `false` again.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
