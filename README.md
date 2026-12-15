@@ -1,5 +1,15 @@
 # My First Site
 
+## Screenshots
+
+### Project detail
+
+![Portfolio project page with the favorite button](screenshots/project-detail.png)
+
+### Projects search
+
+![Projects page filtering the list by search text](screenshots/projects-search.png)
+
 ## Client and Server Components
 
 1. **Which files are Client Components, and why?** `app/projects/project-search.tsx` is a Client Component because it tracks the search text and filters while typing; `app/projects/[slug]/favorite-button.tsx` is one because it toggles favorite state. `app/projects/[slug]/error.tsx` is also a Client Component because Next.js error boundaries need client-side retry behavior.
